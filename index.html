@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git & GitHub: Complete Beginner's Guide</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Reveal.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/monokai.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+/*
+ * Dark Tech Presentation Theme
+ * Based on modern startup pitch deck aesthetics
+ * For use with Reveal.js 4.5+
+ */
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  /* Primary Colors */
+  --pres-bg-primary: #0a0a12;
+  --pres-bg-secondary: #111119;
+  --pres-bg-card: #16161f;
+  --pres-bg-card-hover: #1c1c28;
+
+  /* Accent Colors */
+  --pres-purple: #8B5CF6;
+  --pres-purple-light: #A78BFA;
+  --pres-purple-dark: #7C3AED;
+  --pres-violet: #6D28D9;
+  --pres-pink: #EC4899;
+  --pres-cyan: #22D3EE;
+  --pres-orange: #F97316;
+  --pres-green: #22C55E;
+  --pres-red: #EF4444;
+
+  /* Text Colors */
+  --pres-text-primary: #FFFFFF;
+  --pres-text-secondary: rgba(255, 255, 255, 0.7);
+  --pres-text-muted: rgba(255, 255, 255, 0.5);
+
+  /* Gradients */
+  --pres-gradient-purple: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+  --pres-gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #16161f 100%);
+  --pres-gradient-glow: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+  --pres-gradient-hero: linear-gradient(135deg, #1a1a2e 0%, #0a0a12 50%, #16061f 100%);
+
+  /* Shadows & Effects */
+  --pres-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --pres-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --pres-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --pres-shadow-glow: 0 0 40px rgba(139, 92, 246, 0.3);
+  --pres-shadow-glow-sm: 0 0 20px rgba(139, 92, 246, 0.2);
+
+  /* Border */
+  --pres-border-color: rgba(255, 255, 255, 0.08);
+  --pres-border-radius: 12px;
+  --pres-border-radius-lg: 20px;
+
+  /* Spacing */
+  --pres-spacing-xs: 8px;
+  --pres-spacing-sm: 16px;
+  --pres-spacing-md: 24px;
+  --pres-spacing-lg: 40px;
+  --pres-spacing-xl: 60px;
+
+  /* Typography */
+  --pres-font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --pres-font-mono: 'JetBrains Mono', monospace;
+  --pres-font-size-xs: 0.75rem;
+  --pres-font-size-sm: 0.875rem;
+  --pres-font-size-base: 1rem;
+  --pres-font-size-lg: 1.25rem;
+  --pres-font-size-xl: 1.5rem;
+  --pres-font-size-2xl: 2rem;
+  --pres-font-size-3xl: 2.5rem;
+  --pres-font-size-4xl: 3.5rem;
+  --pres-font-size-5xl: 4.5rem;
+}
+
+/* ===== BASE STYLES ===== */
+body {
+  font-family: var(--pres-font-family);
+  background: var(--pres-bg-primary);
+  color: var(--pres-text-primary);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.reveal {
+  font-family: var(--pres-font-family);
+  font-size: 24px;
+  color: var(--pres-text-primary);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  padding: 0;
+}
+
+/* ===== SLIDE BASE ===== */
+.slide {
+  height: 100%;
+  width: 100%;
+  padding: var(--pres-spacing-xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: var(--pres-bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background glow effect */
+.slide::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 80%;
+  height: 150%;
+  background: var(--pres-gradient-glow);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slide > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== SLIDE VARIANTS ===== */
+.slide--center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.slide--gradient {
+  background: var(--pres-gradient-hero);
+}
+
+.slide--gradient::before {
+  background: radial-gradient(ellipse at 30% 50%, rgba(139, 92, 246, 0.2) 0%, transparent 60%);
+}
+
+/* ===== HEADER BAR ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--pres-spacing-md);
+  margin-bottom: var(--pres-spacing-lg);
+  flex-shrink: 0;
+}
+
+.header__logo {
+  font-weight: 600;
+  font-size: var(--pres-font-size-sm);
+  color: var(--pres-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header__logo svg {
+  width: 20px;
+  height: 20px;
+}
+
+.header__nav {
+  display: flex;
+  gap: var(--pres-spacing-md);
+  align-items: center;
+}
+
+.header__nav-item {
+  font-size: var(--pres-font-size-sm);
+  color: var(--pres-text-muted);
+  text-decoration: none;
+}
+
+.header__cta {
+  background: transparent;
+  border: 1px solid var(--pres-border-color);
+  color: var(--pres-text-primary);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: var(--pres-font-size-sm);
+  cursor: pointer;
+}
+
+/* ===== TYPOGRAPHY ===== */
+.kicker {
+  font-size: var(--pres-font-size-sm);
+  color: var(--pres-purple-light);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--pres-spacing-sm);
+  font-weight: 500;
+}
+
+h1, .h1 {
+  font-size: var(--pres-font-size-5xl);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 var(--pres-spacing-md) 0;
+  letter-spacing: -0.02em;
+}
+
+h2, .h2 {
+  font-size: var(--pres-font-size-4xl);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 var(--pres-spacing-md) 0;
+  letter-spacing: -0.02em;
+}
+
+h3, .h3 {
+  font-size: var(--pres-font-size-2xl);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 var(--pres-spacing-sm) 0;
+}
+
+h4, .h4 {
+  font-size: var(--pres-font-size-lg);
+  font-weight: 600;
+  margin: 0 0 var(--pres-spacing-xs) 0;
+}
+
+.lead {
+  font-size: var(--pres-font-size-lg);
+  color: var(--pres-text-secondary);
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.muted {
+  color: var(--pres-text-muted);
+}
+
+.highlight {
+  color: var(--pres-purple);
+}
+
+.gradient-text {
+  background: var(--pres-gradient-purple);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== CODE STYLING ===== */
+code, .code {
+  font-family: var(--pres-font-mono);
+  background: rgba(139, 92, 246, 0.15);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: var(--pres-purple-light);
+}
+
+pre {
+  background: var(--pres-bg-card);
+  border: 1px solid var(--pres-border-color);
+  border-radius: var(--pres-border-radius);
+  padding: var(--pres-spacing-md);
+  overflow-x: auto;
+  font-family: var(--pres-font-mono);
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: var(--pres-text-secondary);
+}
+
+.command {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--pres-bg-card);
+  border: 1px solid var(--pres-border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px 0;
+}
+
+.command__prompt {
+  color: var(--pres-green);
+  font-family: var(--pres-font-mono);
+}
+
+.command__text {
+  color: var(--pres-text-secondary);
+  font-family: var(--pres-font-mono);
+}
+
+.command__desc {
+  color: var(--pres-text-muted);
+  font-size: var(--pres-font-size-sm);
+  margin-left: auto;
+}
+
+/* ===== LAYOUT UTILITIES ===== */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pres-spacing-xl);
+  align-items: center;
+  flex: 1;
+}
+
+.split--60-40 {
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.split--40-60 {
+  grid-template-columns: 1fr 1.5fr;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--pres-spacing-md);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--pres-spacing-md);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--pres-spacing-md);
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gap-sm { gap: var(--pres-spacing-sm); }
+.gap-md { gap: var(--pres-spacing-md); }
+.gap-lg { gap: var(--pres-spacing-lg); }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--pres-bg-card);
+  border: 1px solid var(--pres-border-color);
+  border-radius: var(--pres-border-radius);
+  padding: var(--pres-spacing-md);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  background: var(--pres-bg-card-hover);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.card--transparent {
+  background: transparent;
+  border: none;
+}
+
+.card--glow {
+  box-shadow: var(--pres-shadow-glow-sm);
+  border-color: var(--pres-purple);
+}
+
+.card__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--pres-spacing-sm);
+  color: var(--pres-purple);
+}
+
+.card__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card__title {
+  font-size: var(--pres-font-size-lg);
+  font-weight: 600;
+  margin-bottom: var(--pres-spacing-xs);
+}
+
+.card__text {
+  font-size: var(--pres-font-size-base);
+  color: var(--pres-text-secondary);
+  line-height: 1.5;
+}
+
+/* ===== METRICS ===== */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--pres-spacing-md);
+}
+
+.metric {
+  text-align: center;
+  padding: var(--pres-spacing-md);
+}
+
+.metric__value {
+  font-size: var(--pres-font-size-4xl);
+  font-weight: 700;
+  color: var(--pres-purple);
+  line-height: 1;
+  margin-bottom: var(--pres-spacing-xs);
+}
+
+.metric__label {
+  font-size: var(--pres-font-size-sm);
+  color: var(--pres-text-muted);
+}
+
+.metric--card {
+  background: var(--pres-bg-card);
+  border: 1px solid var(--pres-border-color);
+  border-radius: var(--pres-border-radius);
+}
+
+/* ===== LISTS ===== */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list li {
+  padding: var(--pres-spacing-sm) 0;
+  padding-left: var(--pres-spacing-lg);
+  position: relative;
+  border-bottom: 1px solid var(--pres-border-color);
+}
+
+.list li:last-child {
+  border-bottom: none;
+}
+
+.list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--pres-purple);
+  border-radius: 50%;
+}
+
+.list--check li::before {
+  content: '✓';
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--pres-green);
+  font-weight: bold;
+}
+
+.list--numbered {
+  counter-reset: list-counter;
+}
+
+.list--numbered li {
+  counter-increment: list-counter;
+}
+
+.list--numbered li::before {
+  content: counter(list-counter, decimal-leading-zero);
+  background: none;
+  width: auto;
+  height: auto;
+  color: var(--pres-purple);
+  font-weight: 600;
+  font-size: var(--pres-font-size-sm);
+}
+
+/* ===== BADGES ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: var(--pres-font-size-xs);
+  font-weight: 500;
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--pres-purple-light);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.badge--success {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.badge--warning {
+  background: rgba(234, 179, 8, 0.15);
+  color: #eab308;
+  border-color: rgba(234, 179, 8, 0.3);
+}
+
+.badge--danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* ===== WORKFLOW DIAGRAM ===== */
+.workflow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: var(--pres-spacing-lg) 0;
+}
+
+.workflow__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.workflow__box {
+  background: var(--pres-bg-card);
+  border: 2px solid var(--pres-purple);
+  border-radius: 12px;
+  padding: 16px 24px;
+  min-width: 120px;
+}
+
+.workflow__label {
+  font-weight: 600;
+  font-size: var(--pres-font-size-base);
+  margin-bottom: 4px;
+}
+
+.workflow__sublabel {
+  font-size: var(--pres-font-size-xs);
+  color: var(--pres-text-muted);
+}
+
+.workflow__arrow {
+  color: var(--pres-purple);
+  font-size: 24px;
+}
+
+/* ===== COMPARISON TABLE ===== */
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--pres-spacing-md) 0;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: var(--pres-spacing-sm) var(--pres-spacing-md);
+  text-align: left;
+  border-bottom: 1px solid var(--pres-border-color);
+}
+
+.comparison-table th {
+  color: var(--pres-purple-light);
+  font-weight: 600;
+  font-size: var(--pres-font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.comparison-table td {
+  color: var(--pres-text-secondary);
+}
+
+.comparison-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--pres-spacing-lg) 0;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 85px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--pres-border-color);
+}
+
+.timeline__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  flex: 1;
+}
+
+.timeline__year {
+  font-size: var(--pres-font-size-lg);
+  font-weight: 700;
+  color: var(--pres-purple);
+  margin-bottom: var(--pres-spacing-sm);
+}
+
+.timeline__dot {
+  width: 16px;
+  height: 16px;
+  background: var(--pres-purple);
+  border-radius: 50%;
+  margin-bottom: var(--pres-spacing-sm);
+  position: relative;
+  z-index: 1;
+}
+
+.timeline__content {
+  font-size: var(--pres-font-size-sm);
+  color: var(--pres-text-secondary);
+  max-width: 150px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: var(--pres-font-size-base);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn--primary {
+  background: var(--pres-purple);
+  color: white;
+}
+
+.btn--primary:hover {
+  background: var(--pres-purple-dark);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 1px solid var(--pres-border-color);
+  color: var(--pres-text-primary);
+}
+
+.btn--outline:hover {
+  border-color: var(--pres-purple);
+  color: var(--pres-purple);
+}
+
+/* ===== BRANCH DIAGRAM ===== */
+.branch-diagram {
+  background: var(--pres-bg-card);
+  border: 1px solid var(--pres-border-color);
+  border-radius: var(--pres-border-radius);
+  padding: var(--pres-spacing-lg);
+  font-family: var(--pres-font-mono);
+  line-height: 2;
+}
+
+.branch-diagram .main {
+  color: var(--pres-green);
+}
+
+.branch-diagram .feature {
+  color: var(--pres-cyan);
+}
+
+.branch-diagram .commit {
+  color: var(--pres-purple-light);
+}
+
+.branch-diagram .arrow {
+  color: var(--pres-text-muted);
+}
+
+/* ===== CONTACT/CTA ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--pres-spacing-lg);
+  margin-top: var(--pres-spacing-xl);
+}
+
+.contact-item {
+  text-align: center;
+}
+
+.contact-item__label {
+  font-size: var(--pres-font-size-sm);
+  color: var(--pres-text-muted);
+  margin-bottom: var(--pres-spacing-xs);
+}
+
+.contact-item__value {
+  font-size: var(--pres-font-size-base);
+  color: var(--pres-text-secondary);
+}
+
+/* ===== IMAGE CONTAINERS ===== */
+.image-container {
+  border-radius: var(--pres-border-radius);
+  overflow: hidden;
+  box-shadow: var(--pres-shadow-lg);
+}
+
+.image-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== REVEAL.JS OVERRIDES ===== */
+.reveal .controls {
+  color: var(--pres-purple);
+}
+
+.reveal .progress {
+  background: var(--pres-border-color);
+  height: 3px;
+}
+
+.reveal .progress span {
+  background: var(--pres-purple);
+}
+
+.reveal .slide-number {
+  background: transparent;
+  color: var(--pres-text-muted);
+  font-size: 14px;
+  right: 20px;
+  bottom: 20px;
+}
+
+/* ===== FRAGMENT ANIMATIONS ===== */
+.reveal .slides section .fragment {
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.reveal .slides section .fragment.visible {
+  opacity: 1;
+}
+
+.reveal .slides section .fragment.fade-up {
+  transform: translateY(20px);
+}
+
+.reveal .slides section .fragment.fade-up.visible {
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  :root {
+    --pres-font-size-5xl: 3.5rem;
+    --pres-font-size-4xl: 2.5rem;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: var(--pres-spacing-lg);
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ==================== SLIDE 1: TITLE ==================== -->
+      <section>
+        <div class="slide slide--gradient slide--center">
+          <div class="content flex-center" style="flex-direction: column; text-align: center;">
+            <p class="kicker">The Complete Beginner's Guide</p>
+            <h1>Git & GitHub<br><span class="gradient-text">Explained Simply</span></h1>
+            <p class="lead" style="max-width: 700px; margin: 0 auto;">
+              Everything you need to know about version control, even if you've never written a line of code.
+            </p>
+            <div style="margin-top: 40px; display: flex; gap: 16px;">
+              <span class="badge"><i data-lucide="clock" style="width:14px;height:14px;"></i> 30 min read</span>
+              <span class="badge badge--success"><i data-lucide="user" style="width:14px;height:14px;"></i> Beginner Friendly</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: AGENDA ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <p class="kicker">What We'll Cover</p>
+            <h2>Agenda</h2>
+            <div class="grid-2" style="margin-top: 32px;">
+              <div class="card fragment fade-up">
+                <h4 class="card__title">1. The Basics</h4>
+                <p class="card__text">What is Git? What is GitHub? Why should you care?</p>
+              </div>
+              <div class="card fragment fade-up">
+                <h4 class="card__title">2. Core Concepts</h4>
+                <p class="card__text">Repositories, commits, branches, and merging explained simply.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <h4 class="card__title">3. Getting Started</h4>
+                <p class="card__text">Step-by-step guide with GitHub Desktop and command line.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <h4 class="card__title">4. Best Practices</h4>
+                <p class="card__text">Common mistakes, fixes, and pro tips for success.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: THE PROBLEM ==================== -->
+      <section>
+        <div class="slide slide--gradient slide--center">
+          <p class="kicker">The Problem</p>
+          <h2>Does This Look Familiar?</h2>
+          <div class="branch-diagram" style="margin-top: 32px; text-align: left; max-width: 500px;">
+            <div>📄 Report_v1.docx</div>
+            <div>📄 Report_v2.docx</div>
+            <div>📄 Report_FINAL.docx</div>
+            <div>📄 Report_FINAL_v2.docx</div>
+            <div>📄 Report_FINAL_FINAL.docx</div>
+            <div style="color: var(--pres-red);">📄 Report_FINAL_really_final_USE_THIS.docx</div>
+          </div>
+          <p class="lead fragment" style="margin-top: 24px;">Version control solves this chaos.</p>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: WHAT IS VERSION CONTROL ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">Definition</p>
+              <h2>What is Version Control?</h2>
+              <p class="lead">A system that records changes to files over time so you can recall specific versions later.</p>
+            </div>
+            <div>
+              <ul class="list list--check">
+                <li class="fragment"><strong>Saves complete history</strong><br><span class="muted">Every change, forever</span></li>
+                <li class="fragment"><strong>Go back to any version</strong><br><span class="muted">With one click or command</span></li>
+                <li class="fragment"><strong>See exactly what changed</strong><br><span class="muted">Compare any two versions</span></li>
+                <li class="fragment"><strong>Work together seamlessly</strong><br><span class="muted">Multiple people, same files</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: GIT VS GITHUB ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <p class="kicker">Key Distinction</p>
+            <h2>Git vs GitHub</h2>
+            <p class="lead" style="margin-bottom: 24px;">They are NOT the same thing!</p>
+            <table class="comparison-table fragment">
+              <thead>
+                <tr>
+                  <th style="width: 50%;">Git</th>
+                  <th style="width: 50%;">GitHub</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Software on YOUR computer</td>
+                  <td>Website / cloud service</td>
+                </tr>
+                <tr>
+                  <td>Tracks changes locally</td>
+                  <td>Stores projects online</td>
+                </tr>
+                <tr>
+                  <td>Works offline</td>
+                  <td>Requires internet</td>
+                </tr>
+                <tr>
+                  <td>Free & open source (2005)</td>
+                  <td>Owned by Microsoft (2018)</td>
+                </tr>
+                <tr>
+                  <td>Like "Track Changes" on steroids</td>
+                  <td>Like Dropbox for Git projects</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: WHY USE GIT - SECTION ==================== -->
+      <section>
+        <div class="slide slide--gradient slide--center">
+          <p class="kicker">Part 2</p>
+          <h2>Why Should You Care?</h2>
+          <p class="lead muted">5 benefits that will change how you work</p>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: BENEFITS ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <p class="kicker">Benefits</p>
+            <h2>Why Use Git?</h2>
+            <div class="grid-2" style="margin-top: 24px;">
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="history"></i></div>
+                <h4 class="card__title">Never Lose Work</h4>
+                <p class="card__text">Every change is saved permanently. Made a mistake? Undo it instantly.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="git-branch"></i></div>
+                <h4 class="card__title">Experiment Safely</h4>
+                <p class="card__text">Create branches to try new ideas. If it fails, your main work is untouched.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="users"></i></div>
+                <h4 class="card__title">Collaborate Smoothly</h4>
+                <p class="card__text">Multiple people can work on the same project simultaneously.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="cloud"></i></div>
+                <h4 class="card__title">Automatic Backup</h4>
+                <p class="card__text">Push to GitHub = cloud backup. Your work survives if your laptop dies.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: GITHUB STATS ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <p class="kicker">Scale</p>
+            <h2>GitHub by the Numbers</h2>
+            <div class="metrics" style="margin-top: 48px;">
+              <div class="metric metric--card fragment">
+                <div class="metric__value">150M+</div>
+                <div class="metric__label">Users Worldwide</div>
+              </div>
+              <div class="metric metric--card fragment">
+                <div class="metric__value">420M+</div>
+                <div class="metric__label">Repositories</div>
+              </div>
+              <div class="metric metric--card fragment">
+                <div class="metric__value">93.9%</div>
+                <div class="metric__label">Developers Use Git</div>
+              </div>
+              <div class="metric metric--card fragment">
+                <div class="metric__value">2005</div>
+                <div class="metric__label">Created by Linus Torvalds</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: CORE CONCEPTS - SECTION ==================== -->
+      <section>
+        <div class="slide slide--gradient slide--center">
+          <p class="kicker">Part 3</p>
+          <h2>Core Concepts</h2>
+          <p class="lead muted">Understanding the mental model</p>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: THE WORKFLOW ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <p class="kicker">The Core Workflow</p>
+            <h2>How Git Works</h2>
+            <div class="workflow" style="margin: 48px 0;">
+              <div class="workflow__step fragment">
+                <div class="workflow__box">
+                  <div class="workflow__label">WORKING</div>
+                  <div class="workflow__sublabel">Edit files</div>
+                </div>
+              </div>
+              <div class="workflow__arrow fragment">→</div>
+              <div class="workflow__step fragment">
+                <div class="workflow__box">
+                  <div class="workflow__label">STAGING</div>
+                  <div class="workflow__sublabel">Select changes</div>
+                </div>
+              </div>
+              <div class="workflow__arrow fragment">→</div>
+              <div class="workflow__step fragment">
+                <div class="workflow__box">
+                  <div class="workflow__label">COMMIT</div>
+                  <div class="workflow__sublabel">Save snapshot</div>
+                </div>
+              </div>
+              <div class="workflow__arrow fragment">→</div>
+              <div class="workflow__step fragment">
+                <div class="workflow__box">
+                  <div class="workflow__label">PUSH</div>
+                  <div class="workflow__sublabel">Upload to GitHub</div>
+                </div>
+              </div>
+            </div>
+            <p class="lead fragment" style="text-align: center;">Think of it like taking snapshots of your project at different moments.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: KEY VOCABULARY ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <p class="kicker">Vocabulary</p>
+            <h2>Key Terms</h2>
+            <div class="grid-2" style="margin-top: 24px;">
+              <div>
+                <ul class="list">
+                  <li class="fragment"><strong>Repository (Repo)</strong><br><span class="muted">A project folder tracked by Git</span></li>
+                  <li class="fragment"><strong>Commit</strong><br><span class="muted">A saved snapshot of your project</span></li>
+                  <li class="fragment"><strong>Branch</strong><br><span class="muted">A parallel version for experimenting</span></li>
+                  <li class="fragment"><strong>Merge</strong><br><span class="muted">Combining changes from branches</span></li>
+                </ul>
+              </div>
+              <div>
+                <ul class="list">
+                  <li class="fragment"><strong>Clone</strong><br><span class="muted">Download a repo to your computer</span></li>
+                  <li class="fragment"><strong>Pull</strong><br><span class="muted">Get latest changes from GitHub</span></li>
+                  <li class="fragment"><strong>Push</strong><br><span class="muted">Upload your changes to GitHub</span></li>
+                  <li class="fragment"><strong>Pull Request (PR)</strong><br><span class="muted">Ask to merge your changes</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: BRANCHES EXPLAINED ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">Key Concept</p>
+              <h2>Branches:<br>Your Safety Net</h2>
+              <p class="lead">Think of branches like parallel universes. You can experiment without affecting the main timeline.</p>
+              <ul class="list list--check" style="margin-top: 24px;">
+                <li class="fragment">Main = stable, working version</li>
+                <li class="fragment">Feature branch = safe experimentation</li>
+                <li class="fragment">Works? Merge it back</li>
+                <li class="fragment">Failed? Delete it, main is untouched</li>
+              </ul>
+            </div>
+            <div class="fragment">
+              <div class="branch-diagram">
+                <div><span class="main">main:</span> <span class="commit">A</span> <span class="arrow">→</span> <span class="commit">B</span> <span class="arrow">→</span> <span class="commit">C</span> <span class="arrow">→</span> <span class="commit">D</span> <span class="arrow">→</span> <span class="commit">E</span></div>
+                <div style="margin-left: 100px; color: var(--pres-text-muted);">↘</div>
+                <div><span class="feature">feature:</span> <span style="margin-left: 60px;"></span><span class="commit">X</span> <span class="arrow">→</span> <span class="commit">Y</span> <span class="arrow">→</span> <span class="commit">Z</span></div>
+              </div>
+              <p class="muted" style="margin-top: 16px; font-size: 14px; text-align: center;">Feature branch for experimenting, main branch stays stable</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: GETTING STARTED - SECTION ==================== -->
+      <section>
+        <div class="slide slide--gradient slide--center">
+          <p class="kicker">Part 4</p>
+          <h2>Getting Started</h2>
+          <p class="lead muted">Two paths: Visual or Command Line</p>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 14: TWO OPTIONS ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <h2 style="text-align: center;">Choose Your Path</h2>
+            <div class="grid-2" style="margin-top: 32px;">
+              <div class="card card--glow fragment">
+                <span class="badge badge--success" style="margin-bottom: 12px;">Recommended for Beginners</span>
+                <h3 style="margin-top: 8px;">GitHub Desktop</h3>
+                <p class="muted" style="margin-bottom: 16px;">Visual interface, no commands</p>
+                <ul class="list list--check">
+                  <li>See changes visually</li>
+                  <li>Click buttons instead of typing</li>
+                  <li>Great for learning concepts</li>
+                  <li>Free download</li>
+                </ul>
+              </div>
+              <div class="card fragment">
+                <span class="badge" style="margin-bottom: 12px;">For Power Users</span>
+                <h3 style="margin-top: 8px;">Command Line</h3>
+                <p class="muted" style="margin-bottom: 16px;">Full control, steeper learning curve</p>
+                <ul class="list list--check">
+                  <li>Access every Git feature</li>
+                  <li>Works on any computer</li>
+                  <li>Industry standard</li>
+                  <li>More efficient once learned</li>
+                </ul>
+              </div>
+            </div>
+            <p class="lead fragment" style="text-align: center; margin-top: 24px;">Start with Desktop, graduate to command line later.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 15: GITHUB DESKTOP STEPS ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">Option A</p>
+              <h2>GitHub Desktop<br>Quick Start</h2>
+              <p class="lead">Get up and running in 5 minutes with the visual interface.</p>
+            </div>
+            <div>
+              <ul class="list list--numbered">
+                <li class="fragment">
+                  <strong>Create GitHub account</strong><br>
+                  <span class="muted">Sign up at github.com</span>
+                </li>
+                <li class="fragment">
+                  <strong>Download GitHub Desktop</strong><br>
+                  <span class="muted">desktop.github.com</span>
+                </li>
+                <li class="fragment">
+                  <strong>Sign in & create repository</strong><br>
+                  <span class="muted">File → New Repository</span>
+                </li>
+                <li class="fragment">
+                  <strong>Make changes & commit</strong><br>
+                  <span class="muted">Edit files, write description, commit</span>
+                </li>
+                <li class="fragment">
+                  <strong>Publish to GitHub</strong><br>
+                  <span class="muted">Click "Publish repository"</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 16: ESSENTIAL COMMANDS ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <p class="kicker">Option B</p>
+            <h2>Essential Commands</h2>
+            <div class="grid-2" style="margin-top: 24px; gap: 16px;">
+              <div class="fragment">
+                <p style="color: var(--pres-purple-light); font-size: 14px; margin-bottom: 8px;">SETUP</p>
+                <div class="command">
+                  <span class="command__prompt">$</span>
+                  <span class="command__text">git config --global user.name "You"</span>
+                </div>
+                <div class="command">
+                  <span class="command__prompt">$</span>
+                  <span class="command__text">git init</span>
+                  <span class="command__desc">Create new repo</span>
+                </div>
+                <div class="command">
+                  <span class="command__prompt">$</span>
+                  <span class="command__text">git clone &lt;url&gt;</span>
+                  <span class="command__desc">Download repo</span>
+                </div>
+              </div>
+              <div class="fragment">
+                <p style="color: var(--pres-purple-light); font-size: 14px; margin-bottom: 8px;">DAILY WORKFLOW</p>
+                <div class="command">
+                  <span class="command__prompt">$</span>
+                  <span class="command__text">git status</span>
+                  <span class="command__desc">See changes</span>
+                </div>
+                <div class="command">
+                  <span class="command__prompt">$</span>
+                  <span class="command__text">git add .</span>
+                  <span class="command__desc">Stage all</span>
+                </div>
+                <div class="command">
+                  <span class="command__prompt">$</span>
+                  <span class="command__text">git commit -m "msg"</span>
+                  <span class="command__desc">Save</span>
+                </div>
+                <div class="command">
+                  <span class="command__prompt">$</span>
+                  <span class="command__text">git push</span>
+                  <span class="command__desc">Upload</span>
+                </div>
+                <div class="command">
+                  <span class="command__prompt">$</span>
+                  <span class="command__text">git pull</span>
+                  <span class="command__desc">Download</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 17: BRANCH COMMANDS ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <p class="kicker">Commands</p>
+            <h2>Branching Commands</h2>
+            <div style="margin-top: 24px; max-width: 700px;">
+              <div class="command fragment">
+                <span class="command__prompt">$</span>
+                <span class="command__text">git branch feature-login</span>
+                <span class="command__desc">Create new branch</span>
+              </div>
+              <div class="command fragment">
+                <span class="command__prompt">$</span>
+                <span class="command__text">git checkout feature-login</span>
+                <span class="command__desc">Switch to branch</span>
+              </div>
+              <div class="command fragment">
+                <span class="command__prompt">$</span>
+                <span class="command__text">git checkout -b feature-login</span>
+                <span class="command__desc">Create + switch (shortcut)</span>
+              </div>
+              <div class="command fragment">
+                <span class="command__prompt">$</span>
+                <span class="command__text">git merge feature-login</span>
+                <span class="command__desc">Merge into current branch</span>
+              </div>
+              <div class="command fragment">
+                <span class="command__prompt">$</span>
+                <span class="command__text">git branch -d feature-login</span>
+                <span class="command__desc">Delete branch</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 18: GITHUB FEATURES - SECTION ==================== -->
+      <section>
+        <div class="slide slide--gradient slide--center">
+          <p class="kicker">Part 5</p>
+          <h2>GitHub Features</h2>
+          <p class="lead muted">Beyond just storing code</p>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 19: GITHUB FEATURES ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <p class="kicker">Platform Features</p>
+            <h2>GitHub Ecosystem</h2>
+            <div class="grid-2" style="margin-top: 32px;">
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="circle-dot"></i></div>
+                <h4 class="card__title">Issues</h4>
+                <p class="card__text">Built-in task tracker. Create tickets for bugs, features, or tasks. Assign, label, and discuss.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="layout-grid"></i></div>
+                <h4 class="card__title">Projects</h4>
+                <p class="card__text">Kanban boards for project management. Drag and drop issues, track sprints, plan releases.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="play"></i></div>
+                <h4 class="card__title">Actions</h4>
+                <p class="card__text">Automate workflows. Run tests on every change, deploy websites, send notifications.</p>
+              </div>
+              <div class="card fragment fade-up">
+                <div class="card__icon"><i data-lucide="globe"></i></div>
+                <h4 class="card__title">Pages</h4>
+                <p class="card__text">Free website hosting. Deploy documentation, portfolios, or project sites directly from repos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 20: PULL REQUESTS ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">Collaboration</p>
+              <h2>Pull Requests</h2>
+              <p class="lead">The heart of GitHub collaboration. PRs let you propose changes and get feedback before merging.</p>
+              <div style="margin-top: 24px;">
+                <div class="badge badge--success" style="margin-right: 8px;">Code Review</div>
+                <div class="badge" style="margin-right: 8px;">Discussion</div>
+                <div class="badge badge--warning">Automated Tests</div>
+              </div>
+            </div>
+            <div>
+              <ul class="list list--numbered">
+                <li class="fragment">
+                  <strong>Create a branch</strong><br>
+                  <span class="muted">Make your changes in isolation</span>
+                </li>
+                <li class="fragment">
+                  <strong>Push to GitHub</strong><br>
+                  <span class="muted">Upload your branch</span>
+                </li>
+                <li class="fragment">
+                  <strong>Open Pull Request</strong><br>
+                  <span class="muted">Describe what you changed and why</span>
+                </li>
+                <li class="fragment">
+                  <strong>Get reviewed</strong><br>
+                  <span class="muted">Team discusses, suggests changes</span>
+                </li>
+                <li class="fragment">
+                  <strong>Merge when approved</strong><br>
+                  <span class="muted">Changes go into main branch</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 21: BRANCHING STRATEGIES ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <h2 style="text-align: center;">Team Branching Strategies</h2>
+            <div class="grid-3" style="margin-top: 32px;">
+              <div class="card card--glow fragment">
+                <span class="badge badge--success" style="margin-bottom: 12px;">Recommended</span>
+                <h4 class="card__title">GitHub Flow</h4>
+                <p class="muted" style="margin-bottom: 16px;">Simplest approach</p>
+                <ul class="list">
+                  <li>Main is always deployable</li>
+                  <li>Feature branches for work</li>
+                  <li>Pull requests to merge</li>
+                </ul>
+              </div>
+              <div class="card fragment">
+                <h4 class="card__title">Trunk-Based</h4>
+                <p class="muted" style="margin-bottom: 16px;">For experienced teams</p>
+                <ul class="list">
+                  <li>Everyone commits to main</li>
+                  <li>Very short-lived branches</li>
+                  <li>Requires strong testing</li>
+                </ul>
+              </div>
+              <div class="card fragment">
+                <h4 class="card__title">GitFlow</h4>
+                <p class="muted" style="margin-bottom: 16px;">Traditional / legacy</p>
+                <ul class="list">
+                  <li>Main + develop branches</li>
+                  <li>Feature + release branches</li>
+                  <li>Complex but structured</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 22: MISTAKES - SECTION ==================== -->
+      <section>
+        <div class="slide slide--gradient slide--center">
+          <p class="kicker">Part 6</p>
+          <h2>Common Mistakes</h2>
+          <p class="lead muted">And how to fix them</p>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 23: COMMON MISTAKES ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">Troubleshooting</p>
+              <h2>Common Mistakes</h2>
+              <p class="lead">Everyone makes these. Here's how to fix them.</p>
+            </div>
+            <div>
+              <ul class="list list--numbered">
+                <li class="fragment">
+                  <strong>Typo in commit message</strong><br>
+                  <code>git commit --amend -m "New message"</code>
+                </li>
+                <li class="fragment">
+                  <strong>Forgot to add a file</strong><br>
+                  <code>git add file && git commit --amend</code>
+                </li>
+                <li class="fragment">
+                  <strong>Committed to wrong branch</strong><br>
+                  <span class="muted">Create new branch, reset main, switch</span>
+                </li>
+                <li class="fragment">
+                  <strong>Need to undo a commit</strong><br>
+                  <code>git revert HEAD</code>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 24: GIT REFLOG ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content" style="align-items: center; justify-content: center;">
+            <p class="kicker">Emergency Recovery</p>
+            <h2>Git Reflog: Your Time Machine</h2>
+            <p class="lead" style="text-align: center; margin-bottom: 32px;">When everything goes wrong, reflog can save you.</p>
+            <div style="max-width: 600px;">
+              <div class="command fragment">
+                <span class="command__prompt">$</span>
+                <span class="command__text">git reflog</span>
+                <span class="command__desc">See everything you've done</span>
+              </div>
+              <div class="command fragment">
+                <span class="command__prompt">$</span>
+                <span class="command__text">git reset HEAD@{2}</span>
+                <span class="command__desc">Go back to that state</span>
+              </div>
+            </div>
+            <p class="lead fragment" style="text-align: center; margin-top: 32px; color: var(--pres-green);">
+              Reflog remembers everything. You can recover from almost any mistake.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 25: BEST PRACTICES - SECTION ==================== -->
+      <section>
+        <div class="slide slide--gradient slide--center">
+          <p class="kicker">Part 7</p>
+          <h2>Best Practices</h2>
+          <p class="lead muted">Pro tips for success</p>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 26: COMMIT BEST PRACTICES ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">Commits</p>
+              <h2>Write Good Commits</h2>
+              <p class="lead">Your commit history tells the story of your project.</p>
+            </div>
+            <div>
+              <div class="card fragment" style="margin-bottom: 16px; border-color: var(--pres-red);">
+                <span class="badge badge--danger" style="margin-bottom: 8px;">Bad</span>
+                <code style="display: block;">"fixed stuff"</code>
+                <code style="display: block;">"updates"</code>
+                <code style="display: block;">"asdfasdf"</code>
+              </div>
+              <div class="card fragment" style="border-color: var(--pres-green);">
+                <span class="badge badge--success" style="margin-bottom: 8px;">Good</span>
+                <code style="display: block;">"Fix login button not responding on mobile"</code>
+                <code style="display: block;">"Add user email validation to signup form"</code>
+                <code style="display: block;">"Remove deprecated API endpoints"</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 27: MORE BEST PRACTICES ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <p class="kicker">Pro Tips</p>
+            <h2>Best Practices</h2>
+            <div class="grid-2" style="margin-top: 24px;">
+              <div>
+                <h4 style="color: var(--pres-purple-light); margin-bottom: 16px;">For Commits</h4>
+                <ul class="list list--check">
+                  <li class="fragment"><strong>Atomic commits</strong><br><span class="muted">One logical change per commit</span></li>
+                  <li class="fragment"><strong>Commit often</strong><br><span class="muted">Small, frequent > large, rare</span></li>
+                  <li class="fragment"><strong>Meaningful messages</strong><br><span class="muted">Explain the "why" not just "what"</span></li>
+                </ul>
+              </div>
+              <div>
+                <h4 style="color: var(--pres-purple-light); margin-bottom: 16px;">For Collaboration</h4>
+                <ul class="list list--check">
+                  <li class="fragment"><strong>Pull before push</strong><br><span class="muted">Get latest changes first</span></li>
+                  <li class="fragment"><strong>Use Pull Requests</strong><br><span class="muted">Even for your own repos</span></li>
+                  <li class="fragment"><strong>Never force push to shared branches</strong><br><span class="muted">Can cause major problems</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 28: GITIGNORE ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">Security</p>
+              <h2>Use .gitignore</h2>
+              <p class="lead">Some files should NEVER be committed. Create a .gitignore file to exclude them.</p>
+              <p class="muted" style="margin-top: 16px;">Get templates at gitignore.io</p>
+            </div>
+            <div class="fragment">
+              <div class="card" style="border-color: var(--pres-red);">
+                <h4 style="color: var(--pres-red); margin-bottom: 16px;">Never Commit:</h4>
+                <ul class="list">
+                  <li><strong>.env files</strong><br><span class="muted">Passwords, API keys, secrets</span></li>
+                  <li><strong>node_modules/</strong><br><span class="muted">Dependencies (too large)</span></li>
+                  <li><strong>*.log files</strong><br><span class="muted">Log outputs</span></li>
+                  <li><strong>.DS_Store</strong><br><span class="muted">Mac system files</span></li>
+                  <li><strong>Build outputs</strong><br><span class="muted">/dist, /build folders</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 29: LEARNING PATH ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <h2>Your Learning Path</h2>
+            <div class="timeline" style="margin-top: 48px;">
+              <div class="timeline__item fragment">
+                <div class="timeline__year">Week 1-2</div>
+                <div class="timeline__dot"></div>
+                <div class="timeline__content">GitHub Desktop basics. Create repo, commit, push.</div>
+              </div>
+              <div class="timeline__item fragment">
+                <div class="timeline__year">Week 3-4</div>
+                <div class="timeline__dot"></div>
+                <div class="timeline__content">Learn basic commands: status, add, commit, push, pull.</div>
+              </div>
+              <div class="timeline__item fragment">
+                <div class="timeline__year">Month 2</div>
+                <div class="timeline__dot"></div>
+                <div class="timeline__content">Branching, merging, pull requests.</div>
+              </div>
+              <div class="timeline__item fragment">
+                <div class="timeline__year">Month 3+</div>
+                <div class="timeline__dot"></div>
+                <div class="timeline__content">Advanced: rebase, stash, cherry-pick, GitHub Actions.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 30: RESOURCES ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <p class="kicker">Learn More</p>
+            <h2>Resources</h2>
+            <div class="grid-3" style="margin-top: 32px;">
+              <div class="card fragment fade-up">
+                <h4 class="card__title">Official Docs</h4>
+                <ul class="list" style="font-size: 14px;">
+                  <li>github.com/git-guides</li>
+                  <li>docs.github.com</li>
+                  <li>git-scm.com/docs</li>
+                </ul>
+              </div>
+              <div class="card fragment fade-up">
+                <h4 class="card__title">Beginner Guides</h4>
+                <ul class="list" style="font-size: 14px;">
+                  <li>FreeCodeCamp Handbook</li>
+                  <li>rogerdudler.github.io/git-guide</li>
+                  <li>ohshitgit.com</li>
+                </ul>
+              </div>
+              <div class="card fragment fade-up">
+                <h4 class="card__title">Cheat Sheets</h4>
+                <ul class="list" style="font-size: 14px;">
+                  <li>GitHub Education PDF</li>
+                  <li>Atlassian Git Cheatsheet</li>
+                  <li>GitKraken Commands</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 31: QUICK REFERENCE ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content">
+            <p class="kicker">Cheat Sheet</p>
+            <h2>Quick Reference</h2>
+            <div class="grid-2" style="margin-top: 24px;">
+              <div class="fragment">
+                <h4 style="color: var(--pres-purple-light); margin-bottom: 12px;">Daily Commands</h4>
+                <div class="command"><span class="command__prompt">$</span><span class="command__text">git status</span><span class="command__desc">See changes</span></div>
+                <div class="command"><span class="command__prompt">$</span><span class="command__text">git add .</span><span class="command__desc">Stage all</span></div>
+                <div class="command"><span class="command__prompt">$</span><span class="command__text">git commit -m "msg"</span><span class="command__desc">Save</span></div>
+                <div class="command"><span class="command__prompt">$</span><span class="command__text">git push</span><span class="command__desc">Upload</span></div>
+                <div class="command"><span class="command__prompt">$</span><span class="command__text">git pull</span><span class="command__desc">Download</span></div>
+              </div>
+              <div class="fragment">
+                <h4 style="color: var(--pres-purple-light); margin-bottom: 12px;">Branching</h4>
+                <div class="command"><span class="command__prompt">$</span><span class="command__text">git branch name</span><span class="command__desc">Create</span></div>
+                <div class="command"><span class="command__prompt">$</span><span class="command__text">git checkout name</span><span class="command__desc">Switch</span></div>
+                <div class="command"><span class="command__prompt">$</span><span class="command__text">git checkout -b name</span><span class="command__desc">Create+Switch</span></div>
+                <div class="command"><span class="command__prompt">$</span><span class="command__text">git merge name</span><span class="command__desc">Merge</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 32: KEY TAKEAWAYS ==================== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="git-branch"></i> Git & GitHub Guide</div>
+          </div>
+          <div class="content" style="justify-content: center;">
+            <p class="kicker">Summary</p>
+            <h2>Key Takeaways</h2>
+            <div style="max-width: 700px; margin-top: 32px;">
+              <ul class="list list--check">
+                <li class="fragment"><strong>Git = version control on your computer</strong><br><span class="muted">Tracks changes, lets you go back in time</span></li>
+                <li class="fragment"><strong>GitHub = cloud platform for Git</strong><br><span class="muted">Backup, collaboration, sharing</span></li>
+                <li class="fragment"><strong>Start with GitHub Desktop</strong><br><span class="muted">Visual interface makes learning easier</span></li>
+                <li class="fragment"><strong>Core workflow: edit → stage → commit → push</strong><br><span class="muted">This is 90% of daily usage</span></li>
+                <li class="fragment"><strong>Use branches for experiments</strong><br><span class="muted">Protect your main work while trying new things</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 33: CTA ==================== -->
+      <section>
+        <div class="slide slide--gradient slide--center">
+          <div class="content flex-center" style="flex-direction: column;">
+            <p class="kicker">Get Started Today</p>
+            <h1>Your Turn to<br><span class="gradient-text">Take Control</span></h1>
+            <p class="lead" style="max-width: 600px; margin: 24px auto;">
+              Create your GitHub account, download GitHub Desktop, and make your first commit. The best way to learn Git is to use it.
+            </p>
+            <div class="contact-grid" style="width: 100%; max-width: 700px; margin-top: 40px;">
+              <div class="contact-item">
+                <div class="contact-item__label">Sign Up</div>
+                <div class="contact-item__value">github.com</div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item__label">Download</div>
+                <div class="contact-item__value">desktop.github.com</div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item__label">Learn More</div>
+                <div class="contact-item__value">docs.github.com</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 34: THANK YOU ==================== -->
+      <section>
+        <div class="slide slide--gradient slide--center">
+          <h1><span class="gradient-text">Thank You!</span></h1>
+          <p class="lead" style="margin-top: 24px;">Questions?</p>
+          <div style="margin-top: 48px;">
+            <span class="badge"><i data-lucide="arrow-left" style="width:14px;height:14px;"></i> Use arrow keys to navigate</span>
+            <span class="badge" style="margin-left: 8px;"><i data-lucide="maximize" style="width:14px;height:14px;"></i> Press F for fullscreen</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Reveal.js Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: true,
+      controls: true,
+      controlsLayout: 'bottom-right',
+      controlsBackArrows: 'faded',
+      progress: true,
+      center: false,
+      transition: 'slide',
+      backgroundTransition: 'fade',
+      width: 1280,
+      height: 720,
+      margin: 0,
+      minScale: 0.2,
+      maxScale: 2,
+      autoAnimate: true,
+      autoAnimateDuration: 0.7,
+      plugins: [RevealHighlight]
+    });
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
