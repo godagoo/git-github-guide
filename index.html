@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Git & GitHub: Complete Beginner's Guide</title>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts - Autonomee Style -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
   <!-- Reveal.js -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
@@ -19,88 +19,72 @@
 
   <style>
 /*
- * Dark Tech Presentation Theme
- * Based on modern startup pitch deck aesthetics
+ * Autonomee.ai Presentation Theme
+ * Editorial, minimal, serif headlines
  * For use with Reveal.js 4.5+
  */
 
-/* ===== CSS VARIABLES ===== */
+/* ===== CSS VARIABLES - AUTONOMEE PALETTE ===== */
 :root {
-  /* Primary Colors */
-  --pres-bg-primary: #0a0a12;
-  --pres-bg-secondary: #111119;
-  --pres-bg-card: #16161f;
-  --pres-bg-card-hover: #1c1c28;
+  /* Backgrounds */
+  --bg-dark: #0a0a0a;
+  --bg-card: #111111;
+  --bg-card-hover: #1a1a1a;
 
-  /* Accent Colors */
-  --pres-purple: #8B5CF6;
-  --pres-purple-light: #A78BFA;
-  --pres-purple-dark: #7C3AED;
-  --pres-violet: #6D28D9;
-  --pres-pink: #EC4899;
-  --pres-cyan: #22D3EE;
-  --pres-orange: #F97316;
-  --pres-green: #22C55E;
-  --pres-red: #EF4444;
+  /* Accent - Muted Steel Blue */
+  --accent: #7b8fa8;
+  --accent-light: #9bb0c9;
+  --accent-glow: rgba(123, 143, 168, 0.15);
+
+  /* Semantic Colors - Muted */
+  --success: #7b9a7b;
+  --warning: #c9a85b;
+  --error: #c97b7b;
 
   /* Text Colors */
-  --pres-text-primary: #FFFFFF;
-  --pres-text-secondary: rgba(255, 255, 255, 0.7);
-  --pres-text-muted: rgba(255, 255, 255, 0.5);
+  --text-primary: #f5f4f0;
+  --text-secondary: #a8a8a8;
+  --text-muted: #666666;
 
-  /* Gradients */
-  --pres-gradient-purple: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
-  --pres-gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #16161f 100%);
-  --pres-gradient-glow: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
-  --pres-gradient-hero: linear-gradient(135deg, #1a1a2e 0%, #0a0a12 50%, #16061f 100%);
-
-  /* Shadows & Effects */
-  --pres-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
-  --pres-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --pres-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
-  --pres-shadow-glow: 0 0 40px rgba(139, 92, 246, 0.3);
-  --pres-shadow-glow-sm: 0 0 20px rgba(139, 92, 246, 0.2);
-
-  /* Border */
-  --pres-border-color: rgba(255, 255, 255, 0.08);
-  --pres-border-radius: 12px;
-  --pres-border-radius-lg: 20px;
-
-  /* Spacing */
-  --pres-spacing-xs: 8px;
-  --pres-spacing-sm: 16px;
-  --pres-spacing-md: 24px;
-  --pres-spacing-lg: 40px;
-  --pres-spacing-xl: 60px;
+  /* Borders */
+  --border: #2a2a2a;
 
   /* Typography */
-  --pres-font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --pres-font-mono: 'JetBrains Mono', monospace;
-  --pres-font-size-xs: 0.75rem;
-  --pres-font-size-sm: 0.875rem;
-  --pres-font-size-base: 1rem;
-  --pres-font-size-lg: 1.25rem;
-  --pres-font-size-xl: 1.5rem;
-  --pres-font-size-2xl: 2rem;
-  --pres-font-size-3xl: 2.5rem;
-  --pres-font-size-4xl: 3.5rem;
-  --pres-font-size-5xl: 4.5rem;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 40px;
+  --spacing-xl: 60px;
 }
 
 /* ===== BASE STYLES ===== */
-body {
-  font-family: var(--pres-font-family);
-  background: var(--pres-bg-primary);
-  color: var(--pres-text-primary);
+html, body {
+  font-family: var(--font-sans);
+  background: var(--bg-dark) !important;
+  color: var(--text-primary);
   margin: 0;
+  height: 100%;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+}
+
+.reveal-viewport {
+  background: var(--bg-dark) !important;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px) !important;
+  background-size: 60px 60px !important;
 }
 
 .reveal {
-  font-family: var(--pres-font-family);
-  font-size: 24px;
-  color: var(--pres-text-primary);
+  font-family: var(--font-sans);
+  font-size: 22px;
+  color: var(--text-primary);
+  background: var(--bg-dark);
 }
 
 .reveal .slides {
@@ -109,32 +93,19 @@ body {
 
 .reveal .slides section {
   padding: 0;
+  background: var(--bg-dark);
 }
 
 /* ===== SLIDE BASE ===== */
 .slide {
   height: 100%;
   width: 100%;
-  padding: var(--pres-spacing-xl);
+  padding: var(--spacing-xl);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  background: var(--pres-bg-primary);
+  background: transparent;
   position: relative;
-  overflow: hidden;
-}
-
-/* Background glow effect */
-.slide::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -30%;
-  width: 80%;
-  height: 150%;
-  background: var(--pres-gradient-glow);
-  pointer-events: none;
-  z-index: 0;
 }
 
 .slide > * {
@@ -149,12 +120,22 @@ body {
   text-align: center;
 }
 
-.slide--gradient {
-  background: var(--pres-gradient-hero);
+/* Section divider slides - subtle accent glow */
+.slide--section {
+  background: transparent;
 }
 
-.slide--gradient::before {
-  background: radial-gradient(ellipse at 30% 50%, rgba(139, 92, 246, 0.2) 0%, transparent 60%);
+.slide--section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* ===== HEADER BAR ===== */
@@ -162,125 +143,120 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: var(--pres-spacing-md);
-  margin-bottom: var(--pres-spacing-lg);
+  padding-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 
 .header__logo {
-  font-weight: 600;
-  font-size: var(--pres-font-size-sm);
-  color: var(--pres-text-secondary);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  letter-spacing: 0.02em;
 }
 
 .header__logo svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
 }
 
-.header__nav {
-  display: flex;
-  gap: var(--pres-spacing-md);
-  align-items: center;
-}
-
-.header__nav-item {
-  font-size: var(--pres-font-size-sm);
-  color: var(--pres-text-muted);
-  text-decoration: none;
-}
-
-.header__cta {
-  background: transparent;
-  border: 1px solid var(--pres-border-color);
-  color: var(--pres-text-primary);
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: var(--pres-font-size-sm);
-  cursor: pointer;
-}
-
-/* ===== TYPOGRAPHY ===== */
+/* ===== TYPOGRAPHY - EDITORIAL STYLE ===== */
 .kicker {
-  font-size: var(--pres-font-size-sm);
-  color: var(--pres-purple-light);
+  font-size: 0.7rem;
+  color: var(--accent);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: var(--pres-spacing-sm);
+  letter-spacing: 0.25em;
+  margin-bottom: var(--spacing-sm);
   font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kicker::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+.slide--center .kicker::after {
+  display: none;
 }
 
 h1, .h1 {
-  font-size: var(--pres-font-size-5xl);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  font-weight: 400;
+  font-style: italic;
   line-height: 1.1;
-  margin: 0 0 var(--pres-spacing-md) 0;
-  letter-spacing: -0.02em;
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--text-primary);
 }
 
 h2, .h2 {
-  font-size: var(--pres-font-size-4xl);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 400;
   line-height: 1.15;
-  margin: 0 0 var(--pres-spacing-md) 0;
-  letter-spacing: -0.02em;
+  margin: 0 0 var(--spacing-md) 0;
 }
 
 h3, .h3 {
-  font-size: var(--pres-font-size-2xl);
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
   line-height: 1.3;
-  margin: 0 0 var(--pres-spacing-sm) 0;
+  margin: 0 0 var(--spacing-sm) 0;
 }
 
 h4, .h4 {
-  font-size: var(--pres-font-size-lg);
-  font-weight: 600;
-  margin: 0 0 var(--pres-spacing-xs) 0;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0 0 var(--spacing-xs) 0;
+  letter-spacing: 0.02em;
 }
 
 .lead {
-  font-size: var(--pres-font-size-lg);
-  color: var(--pres-text-secondary);
-  line-height: 1.6;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
   max-width: 600px;
 }
 
 .muted {
-  color: var(--pres-text-muted);
+  color: var(--text-muted);
 }
 
-.highlight {
-  color: var(--pres-purple);
-}
-
-.gradient-text {
-  background: var(--pres-gradient-purple);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Accent text - simple color, no gradients */
+.highlight, .accent-text {
+  color: var(--accent);
 }
 
 /* ===== CODE STYLING ===== */
 code, .code {
-  font-family: var(--pres-font-mono);
-  background: rgba(139, 92, 246, 0.15);
+  font-family: var(--font-mono);
+  background: rgba(123, 143, 168, 0.1);
   padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 0.9em;
-  color: var(--pres-purple-light);
+  font-size: 0.85em;
+  color: var(--accent-light);
+  border: 1px solid var(--border);
 }
 
 pre {
-  background: var(--pres-bg-card);
-  border: 1px solid var(--pres-border-color);
-  border-radius: var(--pres-border-radius);
-  padding: var(--pres-spacing-md);
+  background: #0d0d0d;
+  border: 1px solid var(--border);
+  padding: var(--spacing-md);
   overflow-x: auto;
-  font-family: var(--pres-font-mono);
+  font-family: var(--font-mono);
   font-size: 0.85em;
   line-height: 1.6;
 }
@@ -288,34 +264,41 @@ pre {
 pre code {
   background: none;
   padding: 0;
-  color: var(--pres-text-secondary);
+  border: none;
+  color: var(--text-secondary);
 }
 
 .command {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: var(--pres-bg-card);
-  border: 1px solid var(--pres-border-color);
-  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
   padding: 12px 16px;
   margin: 8px 0;
+  transition: all 0.3s ease;
+}
+
+.command:hover {
+  background: var(--bg-card);
 }
 
 .command__prompt {
-  color: var(--pres-green);
-  font-family: var(--pres-font-mono);
+  color: var(--accent);
+  font-family: var(--font-mono);
 }
 
 .command__text {
-  color: var(--pres-text-secondary);
-  font-family: var(--pres-font-mono);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
 }
 
 .command__desc {
-  color: var(--pres-text-muted);
-  font-size: var(--pres-font-size-sm);
+  color: var(--text-muted);
+  font-size: 0.8rem;
   margin-left: auto;
+  font-style: italic;
 }
 
 /* ===== LAYOUT UTILITIES ===== */
@@ -328,7 +311,7 @@ pre code {
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--pres-spacing-xl);
+  gap: var(--spacing-xl);
   align-items: center;
   flex: 1;
 }
@@ -344,19 +327,19 @@ pre code {
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--pres-spacing-md);
+  gap: var(--spacing-md);
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--pres-spacing-md);
+  gap: var(--spacing-md);
 }
 
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--pres-spacing-md);
+  gap: var(--spacing-md);
 }
 
 .flex-center {
@@ -365,90 +348,89 @@ pre code {
   justify-content: center;
 }
 
-.gap-sm { gap: var(--pres-spacing-sm); }
-.gap-md { gap: var(--pres-spacing-md); }
-.gap-lg { gap: var(--pres-spacing-lg); }
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.gap-lg { gap: var(--spacing-lg); }
 
-/* ===== CARDS ===== */
+/* ===== CARDS - TRANSPARENT, MINIMAL ===== */
 .card {
-  background: var(--pres-bg-card);
-  border: 1px solid var(--pres-border-color);
-  border-radius: var(--pres-border-radius);
-  padding: var(--pres-spacing-md);
-  transition: all 0.2s ease;
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: var(--spacing-md);
+  transition: all 0.3s ease;
 }
 
 .card:hover {
-  background: var(--pres-bg-card-hover);
-  border-color: rgba(139, 92, 246, 0.3);
+  background: var(--bg-card);
+  border-color: var(--accent);
 }
 
-.card--transparent {
-  background: transparent;
-  border: none;
-}
-
-.card--glow {
-  box-shadow: var(--pres-shadow-glow-sm);
-  border-color: var(--pres-purple);
+.card--featured {
+  border-color: var(--accent);
 }
 
 .card__icon {
-  width: 48px;
-  height: 48px;
-  margin-bottom: var(--pres-spacing-sm);
-  color: var(--pres-purple);
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--spacing-sm);
+  color: var(--accent);
 }
 
 .card__icon svg {
   width: 100%;
   height: 100%;
+  stroke-width: 1.5;
 }
 
 .card__title {
-  font-size: var(--pres-font-size-lg);
-  font-weight: 600;
-  margin-bottom: var(--pres-spacing-xs);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: var(--spacing-xs);
 }
 
 .card__text {
-  font-size: var(--pres-font-size-base);
-  color: var(--pres-text-secondary);
+  font-size: 0.9rem;
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
-/* ===== METRICS ===== */
+/* ===== METRICS - MINIMAL ===== */
 .metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: var(--pres-spacing-md);
+  gap: var(--spacing-md);
 }
 
 .metric {
   text-align: center;
-  padding: var(--pres-spacing-md);
+  padding: var(--spacing-md);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.metric:hover {
+  border-color: var(--accent);
 }
 
 .metric__value {
-  font-size: var(--pres-font-size-4xl);
-  font-weight: 700;
-  color: var(--pres-purple);
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent);
   line-height: 1;
-  margin-bottom: var(--pres-spacing-xs);
+  margin-bottom: var(--spacing-xs);
 }
 
 .metric__label {
-  font-size: var(--pres-font-size-sm);
-  color: var(--pres-text-muted);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
-.metric--card {
-  background: var(--pres-bg-card);
-  border: 1px solid var(--pres-border-color);
-  border-radius: var(--pres-border-radius);
-}
-
-/* ===== LISTS ===== */
+/* ===== LISTS - DASH STYLE ===== */
 .list {
   list-style: none;
   padding: 0;
@@ -456,10 +438,10 @@ pre code {
 }
 
 .list li {
-  padding: var(--pres-spacing-sm) 0;
-  padding-left: var(--pres-spacing-lg);
+  padding: var(--spacing-sm) 0;
+  padding-left: var(--spacing-lg);
   position: relative;
-  border-bottom: 1px solid var(--pres-border-color);
+  border-bottom: 1px solid var(--border);
 }
 
 .list li:last-child {
@@ -467,24 +449,17 @@ pre code {
 }
 
 .list li::before {
-  content: '';
+  content: '—';
   position: absolute;
   left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
-  background: var(--pres-purple);
-  border-radius: 50%;
+  top: var(--spacing-sm);
+  color: var(--accent);
+  font-weight: 400;
 }
 
 .list--check li::before {
   content: '✓';
-  width: auto;
-  height: auto;
-  background: none;
-  color: var(--pres-green);
-  font-weight: bold;
+  color: var(--success);
 }
 
 .list--numbered {
@@ -497,44 +472,40 @@ pre code {
 
 .list--numbered li::before {
   content: counter(list-counter, decimal-leading-zero);
-  background: none;
-  width: auto;
-  height: auto;
-  color: var(--pres-purple);
-  font-weight: 600;
-  font-size: var(--pres-font-size-sm);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
 }
 
-/* ===== BADGES ===== */
+/* ===== BADGES - OUTLINED ===== */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: var(--pres-font-size-xs);
+  padding: 6px 14px;
+  font-size: 0.7rem;
   font-weight: 500;
-  background: rgba(139, 92, 246, 0.15);
-  color: var(--pres-purple-light);
-  border: 1px solid rgba(139, 92, 246, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
 }
 
 .badge--success {
-  background: rgba(34, 197, 94, 0.15);
-  color: #22c55e;
-  border-color: rgba(34, 197, 94, 0.3);
+  color: var(--success);
+  border-color: var(--success);
 }
 
 .badge--warning {
-  background: rgba(234, 179, 8, 0.15);
-  color: #eab308;
-  border-color: rgba(234, 179, 8, 0.3);
+  color: var(--warning);
+  border-color: var(--warning);
 }
 
 .badge--danger {
-  background: rgba(239, 68, 68, 0.15);
-  color: #ef4444;
-  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--error);
+  border-color: var(--error);
 }
 
 /* ===== WORKFLOW DIAGRAM ===== */
@@ -543,7 +514,7 @@ pre code {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: var(--pres-spacing-lg) 0;
+  margin: var(--spacing-lg) 0;
 }
 
 .workflow__step {
@@ -554,26 +525,31 @@ pre code {
 }
 
 .workflow__box {
-  background: var(--pres-bg-card);
-  border: 2px solid var(--pres-purple);
-  border-radius: 12px;
+  background: transparent;
+  border: 1px solid var(--accent);
   padding: 16px 24px;
   min-width: 120px;
+  transition: all 0.3s ease;
+}
+
+.workflow__box:hover {
+  background: var(--bg-card);
 }
 
 .workflow__label {
-  font-weight: 600;
-  font-size: var(--pres-font-size-base);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1rem;
   margin-bottom: 4px;
 }
 
 .workflow__sublabel {
-  font-size: var(--pres-font-size-xs);
-  color: var(--pres-text-muted);
+  font-size: 0.75rem;
+  color: var(--text-muted);
 }
 
 .workflow__arrow {
-  color: var(--pres-purple);
+  color: var(--accent);
   font-size: 24px;
 }
 
@@ -581,49 +557,49 @@ pre code {
 .comparison-table {
   width: 100%;
   border-collapse: collapse;
-  margin: var(--pres-spacing-md) 0;
+  margin: var(--spacing-md) 0;
 }
 
 .comparison-table th,
 .comparison-table td {
-  padding: var(--pres-spacing-sm) var(--pres-spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
   text-align: left;
-  border-bottom: 1px solid var(--pres-border-color);
+  border-bottom: 1px solid var(--border);
 }
 
 .comparison-table th {
-  color: var(--pres-purple-light);
-  font-weight: 600;
-  font-size: var(--pres-font-size-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.1rem;
 }
 
 .comparison-table td {
-  color: var(--pres-text-secondary);
+  color: var(--text-secondary);
 }
 
 .comparison-table tr:last-child td {
   border-bottom: none;
 }
 
-/* ===== TIMELINE ===== */
+/* ===== TIMELINE - MINIMAL ===== */
 .timeline {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  padding: var(--pres-spacing-lg) 0;
+  align-items: flex-end;
+  padding: var(--spacing-lg) 0;
   position: relative;
 }
 
 .timeline::before {
   content: '';
   position: absolute;
-  top: 85px;
+  bottom: 60px;
   left: 0;
   right: 0;
-  height: 2px;
-  background: var(--pres-border-color);
+  height: 1px;
+  background: var(--border);
 }
 
 .timeline__item {
@@ -636,96 +612,84 @@ pre code {
 }
 
 .timeline__year {
-  font-size: var(--pres-font-size-lg);
-  font-weight: 700;
-  color: var(--pres-purple);
-  margin-bottom: var(--pres-spacing-sm);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--accent);
+  margin-bottom: var(--spacing-sm);
 }
 
 .timeline__dot {
-  width: 16px;
-  height: 16px;
-  background: var(--pres-purple);
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
   border-radius: 50%;
-  margin-bottom: var(--pres-spacing-sm);
+  margin-bottom: var(--spacing-sm);
   position: relative;
   z-index: 1;
 }
 
 .timeline__content {
-  font-size: var(--pres-font-size-sm);
-  color: var(--pres-text-secondary);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
   max-width: 150px;
-}
-
-/* ===== BUTTONS ===== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-size: var(--pres-font-size-base);
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  border: none;
-}
-
-.btn--primary {
-  background: var(--pres-purple);
-  color: white;
-}
-
-.btn--primary:hover {
-  background: var(--pres-purple-dark);
-}
-
-.btn--outline {
-  background: transparent;
-  border: 1px solid var(--pres-border-color);
-  color: var(--pres-text-primary);
-}
-
-.btn--outline:hover {
-  border-color: var(--pres-purple);
-  color: var(--pres-purple);
 }
 
 /* ===== BRANCH DIAGRAM ===== */
 .branch-diagram {
-  background: var(--pres-bg-card);
-  border: 1px solid var(--pres-border-color);
-  border-radius: var(--pres-border-radius);
-  padding: var(--pres-spacing-lg);
-  font-family: var(--pres-font-mono);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: var(--spacing-lg);
+  font-family: var(--font-mono);
   line-height: 2;
 }
 
 .branch-diagram .main {
-  color: var(--pres-green);
+  color: var(--success);
 }
 
 .branch-diagram .feature {
-  color: var(--pres-cyan);
+  color: var(--accent-light);
 }
 
 .branch-diagram .commit {
-  color: var(--pres-purple-light);
+  color: var(--accent);
 }
 
 .branch-diagram .arrow {
-  color: var(--pres-text-muted);
+  color: var(--text-muted);
+}
+
+/* ===== BUTTONS - OUTLINED ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 28px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid var(--text-primary);
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.btn:hover {
+  background: var(--text-primary);
+  color: var(--bg-dark);
 }
 
 /* ===== CONTACT/CTA ===== */
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--pres-spacing-lg);
-  margin-top: var(--pres-spacing-xl);
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
 }
 
 .contact-item {
@@ -733,47 +697,37 @@ pre code {
 }
 
 .contact-item__label {
-  font-size: var(--pres-font-size-sm);
-  color: var(--pres-text-muted);
-  margin-bottom: var(--pres-spacing-xs);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--spacing-xs);
 }
 
 .contact-item__value {
-  font-size: var(--pres-font-size-base);
-  color: var(--pres-text-secondary);
-}
-
-/* ===== IMAGE CONTAINERS ===== */
-.image-container {
-  border-radius: var(--pres-border-radius);
-  overflow: hidden;
-  box-shadow: var(--pres-shadow-lg);
-}
-
-.image-container img {
-  width: 100%;
-  height: auto;
-  display: block;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
 }
 
 /* ===== REVEAL.JS OVERRIDES ===== */
 .reveal .controls {
-  color: var(--pres-purple);
+  color: var(--accent);
 }
 
 .reveal .progress {
-  background: var(--pres-border-color);
-  height: 3px;
+  background: var(--border);
+  height: 2px;
 }
 
 .reveal .progress span {
-  background: var(--pres-purple);
+  background: var(--accent);
 }
 
 .reveal .slide-number {
   background: transparent;
-  color: var(--pres-text-muted);
-  font-size: 14px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-family: var(--font-mono);
   right: 20px;
   bottom: 20px;
 }
@@ -798,17 +752,15 @@ pre code {
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
-  :root {
-    --pres-font-size-5xl: 3.5rem;
-    --pres-font-size-4xl: 2.5rem;
-  }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
 
   .split {
     grid-template-columns: 1fr;
-    gap: var(--pres-spacing-lg);
+    gap: var(--spacing-lg);
   }
 
-  .grid-4 {
+  .grid-4, .grid-3 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -820,10 +772,10 @@ pre code {
 
       <!-- ==================== SLIDE 1: TITLE ==================== -->
       <section>
-        <div class="slide slide--gradient slide--center">
+        <div class="slide slide--section slide--center">
           <div class="content flex-center" style="flex-direction: column; text-align: center;">
             <p class="kicker">The Complete Beginner's Guide</p>
-            <h1>Git & GitHub<br><span class="gradient-text">Explained Simply</span></h1>
+            <h1>Git & GitHub<br><span class="accent-text">Explained Simply</span></h1>
             <p class="lead" style="max-width: 700px; margin: 0 auto;">
               Everything you need to know about version control, even if you've never written a line of code.
             </p>
@@ -846,19 +798,19 @@ pre code {
             <h2>Agenda</h2>
             <div class="grid-2" style="margin-top: 32px;">
               <div class="card fragment fade-up">
-                <h4 class="card__title">1. The Basics</h4>
+                <h4 class="card__title">01 // The Basics</h4>
                 <p class="card__text">What is Git? What is GitHub? Why should you care?</p>
               </div>
               <div class="card fragment fade-up">
-                <h4 class="card__title">2. Core Concepts</h4>
+                <h4 class="card__title">02 // Core Concepts</h4>
                 <p class="card__text">Repositories, commits, branches, and merging explained simply.</p>
               </div>
               <div class="card fragment fade-up">
-                <h4 class="card__title">3. Getting Started</h4>
+                <h4 class="card__title">03 // Getting Started</h4>
                 <p class="card__text">Step-by-step guide with GitHub Desktop and command line.</p>
               </div>
               <div class="card fragment fade-up">
-                <h4 class="card__title">4. Best Practices</h4>
+                <h4 class="card__title">04 // Best Practices</h4>
                 <p class="card__text">Common mistakes, fixes, and pro tips for success.</p>
               </div>
             </div>
@@ -868,7 +820,7 @@ pre code {
 
       <!-- ==================== SLIDE 3: THE PROBLEM ==================== -->
       <section>
-        <div class="slide slide--gradient slide--center">
+        <div class="slide slide--section slide--center">
           <p class="kicker">The Problem</p>
           <h2>Does This Look Familiar?</h2>
           <div class="branch-diagram" style="margin-top: 32px; text-align: left; max-width: 500px;">
@@ -877,7 +829,7 @@ pre code {
             <div>📄 Report_FINAL.docx</div>
             <div>📄 Report_FINAL_v2.docx</div>
             <div>📄 Report_FINAL_FINAL.docx</div>
-            <div style="color: var(--pres-red);">📄 Report_FINAL_really_final_USE_THIS.docx</div>
+            <div style="color: var(--error);">📄 Report_FINAL_really_final_USE_THIS.docx</div>
           </div>
           <p class="lead fragment" style="margin-top: 24px;">Version control solves this chaos.</p>
         </div>
@@ -953,8 +905,8 @@ pre code {
 
       <!-- ==================== SLIDE 6: WHY USE GIT - SECTION ==================== -->
       <section>
-        <div class="slide slide--gradient slide--center">
-          <p class="kicker">Part 2</p>
+        <div class="slide slide--section slide--center">
+          <p class="kicker">02 // Why It Matters</p>
           <h2>Why Should You Care?</h2>
           <p class="lead muted">5 benefits that will change how you work</p>
         </div>
@@ -1005,19 +957,19 @@ pre code {
             <p class="kicker">Scale</p>
             <h2>GitHub by the Numbers</h2>
             <div class="metrics" style="margin-top: 48px;">
-              <div class="metric metric--card fragment">
+              <div class="metric fragment">
                 <div class="metric__value">150M+</div>
                 <div class="metric__label">Users Worldwide</div>
               </div>
-              <div class="metric metric--card fragment">
+              <div class="metric fragment">
                 <div class="metric__value">420M+</div>
                 <div class="metric__label">Repositories</div>
               </div>
-              <div class="metric metric--card fragment">
+              <div class="metric fragment">
                 <div class="metric__value">93.9%</div>
                 <div class="metric__label">Developers Use Git</div>
               </div>
-              <div class="metric metric--card fragment">
+              <div class="metric fragment">
                 <div class="metric__value">2005</div>
                 <div class="metric__label">Created by Linus Torvalds</div>
               </div>
@@ -1028,10 +980,10 @@ pre code {
 
       <!-- ==================== SLIDE 9: CORE CONCEPTS - SECTION ==================== -->
       <section>
-        <div class="slide slide--gradient slide--center">
-          <p class="kicker">Part 3</p>
-          <h2>Core Concepts</h2>
-          <p class="lead muted">Understanding the mental model</p>
+        <div class="slide slide--section slide--center">
+          <p class="kicker">03 // Core Concepts</p>
+          <h2>Understanding the Mental Model</h2>
+          <p class="lead muted">How Git actually works</p>
         </div>
       </section>
 
@@ -1047,28 +999,28 @@ pre code {
             <div class="workflow" style="margin: 48px 0;">
               <div class="workflow__step fragment">
                 <div class="workflow__box">
-                  <div class="workflow__label">WORKING</div>
+                  <div class="workflow__label">Working</div>
                   <div class="workflow__sublabel">Edit files</div>
                 </div>
               </div>
               <div class="workflow__arrow fragment">→</div>
               <div class="workflow__step fragment">
                 <div class="workflow__box">
-                  <div class="workflow__label">STAGING</div>
+                  <div class="workflow__label">Staging</div>
                   <div class="workflow__sublabel">Select changes</div>
                 </div>
               </div>
               <div class="workflow__arrow fragment">→</div>
               <div class="workflow__step fragment">
                 <div class="workflow__box">
-                  <div class="workflow__label">COMMIT</div>
+                  <div class="workflow__label">Commit</div>
                   <div class="workflow__sublabel">Save snapshot</div>
                 </div>
               </div>
               <div class="workflow__arrow fragment">→</div>
               <div class="workflow__step fragment">
                 <div class="workflow__box">
-                  <div class="workflow__label">PUSH</div>
+                  <div class="workflow__label">Push</div>
                   <div class="workflow__sublabel">Upload to GitHub</div>
                 </div>
               </div>
@@ -1118,7 +1070,7 @@ pre code {
           <div class="split">
             <div>
               <p class="kicker">Key Concept</p>
-              <h2>Branches:<br>Your Safety Net</h2>
+              <h2>Branches: Your Safety Net</h2>
               <p class="lead">Think of branches like parallel universes. You can experiment without affecting the main timeline.</p>
               <ul class="list list--check" style="margin-top: 24px;">
                 <li class="fragment">Main = stable, working version</li>
@@ -1130,7 +1082,7 @@ pre code {
             <div class="fragment">
               <div class="branch-diagram">
                 <div><span class="main">main:</span> <span class="commit">A</span> <span class="arrow">→</span> <span class="commit">B</span> <span class="arrow">→</span> <span class="commit">C</span> <span class="arrow">→</span> <span class="commit">D</span> <span class="arrow">→</span> <span class="commit">E</span></div>
-                <div style="margin-left: 100px; color: var(--pres-text-muted);">↘</div>
+                <div style="margin-left: 100px; color: var(--text-muted);">↘</div>
                 <div><span class="feature">feature:</span> <span style="margin-left: 60px;"></span><span class="commit">X</span> <span class="arrow">→</span> <span class="commit">Y</span> <span class="arrow">→</span> <span class="commit">Z</span></div>
               </div>
               <p class="muted" style="margin-top: 16px; font-size: 14px; text-align: center;">Feature branch for experimenting, main branch stays stable</p>
@@ -1141,10 +1093,10 @@ pre code {
 
       <!-- ==================== SLIDE 13: GETTING STARTED - SECTION ==================== -->
       <section>
-        <div class="slide slide--gradient slide--center">
-          <p class="kicker">Part 4</p>
-          <h2>Getting Started</h2>
-          <p class="lead muted">Two paths: Visual or Command Line</p>
+        <div class="slide slide--section slide--center">
+          <p class="kicker">04 // Getting Started</p>
+          <h2>Two Paths to Choose</h2>
+          <p class="lead muted">Visual or Command Line</p>
         </div>
       </section>
 
@@ -1157,7 +1109,7 @@ pre code {
           <div class="content">
             <h2 style="text-align: center;">Choose Your Path</h2>
             <div class="grid-2" style="margin-top: 32px;">
-              <div class="card card--glow fragment">
+              <div class="card card--featured fragment">
                 <span class="badge badge--success" style="margin-bottom: 12px;">Recommended for Beginners</span>
                 <h3 style="margin-top: 8px;">GitHub Desktop</h3>
                 <p class="muted" style="margin-bottom: 16px;">Visual interface, no commands</p>
@@ -1194,7 +1146,7 @@ pre code {
           <div class="split">
             <div>
               <p class="kicker">Option A</p>
-              <h2>GitHub Desktop<br>Quick Start</h2>
+              <h2>GitHub Desktop Quick Start</h2>
               <p class="lead">Get up and running in 5 minutes with the visual interface.</p>
             </div>
             <div>
@@ -1236,7 +1188,7 @@ pre code {
             <h2>Essential Commands</h2>
             <div class="grid-2" style="margin-top: 24px; gap: 16px;">
               <div class="fragment">
-                <p style="color: var(--pres-purple-light); font-size: 14px; margin-bottom: 8px;">SETUP</p>
+                <p style="color: var(--accent); font-size: 14px; margin-bottom: 8px;">SETUP</p>
                 <div class="command">
                   <span class="command__prompt">$</span>
                   <span class="command__text">git config --global user.name "You"</span>
@@ -1253,7 +1205,7 @@ pre code {
                 </div>
               </div>
               <div class="fragment">
-                <p style="color: var(--pres-purple-light); font-size: 14px; margin-bottom: 8px;">DAILY WORKFLOW</p>
+                <p style="color: var(--accent); font-size: 14px; margin-bottom: 8px;">DAILY WORKFLOW</p>
                 <div class="command">
                   <span class="command__prompt">$</span>
                   <span class="command__text">git status</span>
@@ -1327,8 +1279,8 @@ pre code {
 
       <!-- ==================== SLIDE 18: GITHUB FEATURES - SECTION ==================== -->
       <section>
-        <div class="slide slide--gradient slide--center">
-          <p class="kicker">Part 5</p>
+        <div class="slide slide--section slide--center">
+          <p class="kicker">05 // Platform Features</p>
           <h2>GitHub Features</h2>
           <p class="lead muted">Beyond just storing code</p>
         </div>
@@ -1423,7 +1375,7 @@ pre code {
           <div class="content">
             <h2 style="text-align: center;">Team Branching Strategies</h2>
             <div class="grid-3" style="margin-top: 32px;">
-              <div class="card card--glow fragment">
+              <div class="card card--featured fragment">
                 <span class="badge badge--success" style="margin-bottom: 12px;">Recommended</span>
                 <h4 class="card__title">GitHub Flow</h4>
                 <p class="muted" style="margin-bottom: 16px;">Simplest approach</p>
@@ -1458,8 +1410,8 @@ pre code {
 
       <!-- ==================== SLIDE 22: MISTAKES - SECTION ==================== -->
       <section>
-        <div class="slide slide--gradient slide--center">
-          <p class="kicker">Part 6</p>
+        <div class="slide slide--section slide--center">
+          <p class="kicker">06 // Troubleshooting</p>
           <h2>Common Mistakes</h2>
           <p class="lead muted">And how to fix them</p>
         </div>
@@ -1523,7 +1475,7 @@ pre code {
                 <span class="command__desc">Go back to that state</span>
               </div>
             </div>
-            <p class="lead fragment" style="text-align: center; margin-top: 32px; color: var(--pres-green);">
+            <p class="lead fragment" style="text-align: center; margin-top: 32px; color: var(--success);">
               Reflog remembers everything. You can recover from almost any mistake.
             </p>
           </div>
@@ -1532,10 +1484,10 @@ pre code {
 
       <!-- ==================== SLIDE 25: BEST PRACTICES - SECTION ==================== -->
       <section>
-        <div class="slide slide--gradient slide--center">
-          <p class="kicker">Part 7</p>
-          <h2>Best Practices</h2>
-          <p class="lead muted">Pro tips for success</p>
+        <div class="slide slide--section slide--center">
+          <p class="kicker">07 // Best Practices</p>
+          <h2>Pro Tips for Success</h2>
+          <p class="lead muted">Habits that will serve you well</p>
         </div>
       </section>
 
@@ -1552,13 +1504,13 @@ pre code {
               <p class="lead">Your commit history tells the story of your project.</p>
             </div>
             <div>
-              <div class="card fragment" style="margin-bottom: 16px; border-color: var(--pres-red);">
+              <div class="card fragment" style="margin-bottom: 16px; border-color: var(--error);">
                 <span class="badge badge--danger" style="margin-bottom: 8px;">Bad</span>
                 <code style="display: block;">"fixed stuff"</code>
                 <code style="display: block;">"updates"</code>
                 <code style="display: block;">"asdfasdf"</code>
               </div>
-              <div class="card fragment" style="border-color: var(--pres-green);">
+              <div class="card fragment" style="border-color: var(--success);">
                 <span class="badge badge--success" style="margin-bottom: 8px;">Good</span>
                 <code style="display: block;">"Fix login button not responding on mobile"</code>
                 <code style="display: block;">"Add user email validation to signup form"</code>
@@ -1580,7 +1532,7 @@ pre code {
             <h2>Best Practices</h2>
             <div class="grid-2" style="margin-top: 24px;">
               <div>
-                <h4 style="color: var(--pres-purple-light); margin-bottom: 16px;">For Commits</h4>
+                <h4 style="color: var(--accent); margin-bottom: 16px;">For Commits</h4>
                 <ul class="list list--check">
                   <li class="fragment"><strong>Atomic commits</strong><br><span class="muted">One logical change per commit</span></li>
                   <li class="fragment"><strong>Commit often</strong><br><span class="muted">Small, frequent > large, rare</span></li>
@@ -1588,7 +1540,7 @@ pre code {
                 </ul>
               </div>
               <div>
-                <h4 style="color: var(--pres-purple-light); margin-bottom: 16px;">For Collaboration</h4>
+                <h4 style="color: var(--accent); margin-bottom: 16px;">For Collaboration</h4>
                 <ul class="list list--check">
                   <li class="fragment"><strong>Pull before push</strong><br><span class="muted">Get latest changes first</span></li>
                   <li class="fragment"><strong>Use Pull Requests</strong><br><span class="muted">Even for your own repos</span></li>
@@ -1614,8 +1566,8 @@ pre code {
               <p class="muted" style="margin-top: 16px;">Get templates at gitignore.io</p>
             </div>
             <div class="fragment">
-              <div class="card" style="border-color: var(--pres-red);">
-                <h4 style="color: var(--pres-red); margin-bottom: 16px;">Never Commit:</h4>
+              <div class="card" style="border-color: var(--error);">
+                <h4 style="color: var(--error); margin-bottom: 16px;">Never Commit:</h4>
                 <ul class="list">
                   <li><strong>.env files</strong><br><span class="muted">Passwords, API keys, secrets</span></li>
                   <li><strong>node_modules/</strong><br><span class="muted">Dependencies (too large)</span></li>
@@ -1713,7 +1665,7 @@ pre code {
             <h2>Quick Reference</h2>
             <div class="grid-2" style="margin-top: 24px;">
               <div class="fragment">
-                <h4 style="color: var(--pres-purple-light); margin-bottom: 12px;">Daily Commands</h4>
+                <h4 style="color: var(--accent); margin-bottom: 12px;">Daily Commands</h4>
                 <div class="command"><span class="command__prompt">$</span><span class="command__text">git status</span><span class="command__desc">See changes</span></div>
                 <div class="command"><span class="command__prompt">$</span><span class="command__text">git add .</span><span class="command__desc">Stage all</span></div>
                 <div class="command"><span class="command__prompt">$</span><span class="command__text">git commit -m "msg"</span><span class="command__desc">Save</span></div>
@@ -1721,7 +1673,7 @@ pre code {
                 <div class="command"><span class="command__prompt">$</span><span class="command__text">git pull</span><span class="command__desc">Download</span></div>
               </div>
               <div class="fragment">
-                <h4 style="color: var(--pres-purple-light); margin-bottom: 12px;">Branching</h4>
+                <h4 style="color: var(--accent); margin-bottom: 12px;">Branching</h4>
                 <div class="command"><span class="command__prompt">$</span><span class="command__text">git branch name</span><span class="command__desc">Create</span></div>
                 <div class="command"><span class="command__prompt">$</span><span class="command__text">git checkout name</span><span class="command__desc">Switch</span></div>
                 <div class="command"><span class="command__prompt">$</span><span class="command__text">git checkout -b name</span><span class="command__desc">Create+Switch</span></div>
@@ -1756,10 +1708,10 @@ pre code {
 
       <!-- ==================== SLIDE 33: CTA ==================== -->
       <section>
-        <div class="slide slide--gradient slide--center">
+        <div class="slide slide--section slide--center">
           <div class="content flex-center" style="flex-direction: column;">
             <p class="kicker">Get Started Today</p>
-            <h1>Your Turn to<br><span class="gradient-text">Take Control</span></h1>
+            <h1>Your Turn to<br><span class="accent-text">Take Control</span></h1>
             <p class="lead" style="max-width: 600px; margin: 24px auto;">
               Create your GitHub account, download GitHub Desktop, and make your first commit. The best way to learn Git is to use it.
             </p>
@@ -1783,8 +1735,8 @@ pre code {
 
       <!-- ==================== SLIDE 34: THANK YOU ==================== -->
       <section>
-        <div class="slide slide--gradient slide--center">
-          <h1><span class="gradient-text">Thank You!</span></h1>
+        <div class="slide slide--section slide--center">
+          <h1><span class="accent-text">Thank You!</span></h1>
           <p class="lead" style="margin-top: 24px;">Questions?</p>
           <div style="margin-top: 48px;">
             <span class="badge"><i data-lucide="arrow-left" style="width:14px;height:14px;"></i> Use arrow keys to navigate</span>
